@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gamesour - Gaming TopUp & Admin Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: #f7f9fc;
+            color: #333;
+        }
+        
+        /* হেডার সেকশন */
+        header {
+            background-color: #ffffff;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 3px solid #6c2a8f;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        .logo {
+            font-size: 26px;
+            font-weight: 800;
+            color: #6c2a8f;
+            letter-spacing: 1px;
+        }
+        .header-links {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .header-links a {
+            text-decoration: none;
+            color: #555;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        .login-btn, .admin-toggle-btn {
+            color: white;
+            padding: 8px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 13px;
+            transition: 0.2s;
+        }
+        .login-btn {
+            background-color: #6c2a8f;
+        }
+        .login-btn:hover {
+            background-color: #512574;
+        }
+        .admin-toggle-btn {
+            background-color: #28a745;
+        }
+        .admin-toggle-btn:hover {
+            background-color: #1e7e34;
+        }
+
+        /* নোটিশ বোর্ড */
+        .notice-board {
+            background-color: #512574;
+            color: white;
+            padding: 15px;
+            margin: 15px;
+            border-radius: 6px;
+            font-size: 14px;
+            line-height: 1.6;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+        }
+
+        /* অ্যাপ ডাউনলোড ব্যানার */
+        .app-banner {
+            background: linear-gradient(135deg, #7bb0ff, #cbe3ff);
+            margin: 15px;
+            padding: 25px 20px;
+            text-align: center;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+        .app-banner h3 {
+            color: #1a2a58;
+            font-size: 20px;
+            margin-bottom: 5px;
+        }
+        .app-banner p {
+            font-size: 14px;
+            color: #444;
+            margin-bottom: 15px;
+        }
+        .app-btn {
+            background-color: #111;
+            color: white;
+            padding: 10px 25px;
+            border-radius: 20px;
+            display: inline-block;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 14px;
+            transition: 0.2s;
+        }
+        .app-btn:hover {
+            background-color: #333;
+        }
+
+        /* প্রোডাক্ট সেকশন */
+        .section-title {
+            text-align: center;
+            margin: 25px 0 15px 0;
+            color: #1a2a58;
+            font-size: 22px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .product-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            padding: 0 15px;
+            margin-bottom: 40px;
+        }
+        .product-card {
+            background: #fff;
+            border: 1px solid #e1e8ed;
+            border-radius: 8px;
+            width: 46%;
+            max-width: 180px;
+            text-align: center;
+            padding: 12px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.04);
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .product-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+        }
+        .product-card img {
+            width: 100%;
+            border-radius: 6px;
+            margin-bottom: 10px;
+        }
+        .product-title {
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #333;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .product-price {
+            color: #6c2a8f;
+            font-weight: 700;
+            font-size: 15px;
+        }
+
+        /* কন্টাক্ট এবং হেল্পলাইন সেকশন */
+        .footer-info {
+            background-color: #ffffff;
+            padding: 30px 20px;
+            border-top: 1px solid #e1e8ed;
+            margin-bottom: 60px;
+        }
+        .footer-logo {
+            font-size: 22px;
+            font-weight: bold;
+            color: #6c2a8f;
+            margin-bottom: 5px;
+        }
+        .footer-desc {
+            font-size: 13px;
+            color: #666;
+            line-height: 1.5;
+            margin-bottom: 25px;
+        }
+        .helpline-title {
+            font-size: 16px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 15px;
+        }
+        .helpline-box {
+            background: #f8f9fa;
+            border: 1px solid #e1e8ed;
+            border-radius: 6px;
+            padding: 12px 15px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+            text-decoration: none;
+            color: #333;
+        }
+        .helpline-icon {
+            font-size: 20px;
+        }
+        .helpline-details h4 {
+            font-size: 14px;
+            color: #333;
+        }
+        .helpline-details p {
+            font-size: 11px;
+            color: #777;
+            margin-top: 2px;
+        }
+        .copyright {
+            text-align: center;
+            font-size: 12px;
+            color: #888;
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 1px solid #eee;
+        }
+
+        /* ------------------ মডাল পপ-আপ সিস্টেম ------------------ */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            padding: 15px;
+        }
+        .modal-box {
+            background: #fff;
+            padding: 25px;
+            border-radius: 8px;
+            width: 100%;
+            max-width: 400px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+            position: relative;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        .close-btn {
+            position: absolute;
+            top: 12px;
+            right: 15px;
+            font-size: 24px;
+            cursor: pointer;
+            color: #888;
+        }
+        .modal-box h2 {
+            margin-bottom: 20px;
+            color: #333;
+            font-size: 20px;
+            text-align: center;
+        }
+        .input-group {
+            text-align: left;
+            margin-bottom: 15px;
+        }
+        .input-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 6px;
+            color: #444;
+        }
+        .input-group input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 14px;
+            outline: none;
+        }
+        .input-group input:focus {
+            border-color: #6c2a8f;
+        }
+
+        /* গুগল লগইন স্টাইল */
+        .google-login {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            background: white;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+        .or-divider {
+            margin: 15px 0;
+            color: #777;
+            font-size: 13px;
+            text-align: center;
+        }
+
+        /* পেমেন্ট অপশন গ্রিড */
+        .payment-methods {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            margin: 12px 0 20px 0;
+        }
+        .method-option {
+            flex: 1;
+            border: 2px solid #e1e8ed;
+            border-radius: 6px;
+            padding: 12px 5px;
+            text-align: center;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 14px;
+            transition: 0.2s;
+        }
+        .bkash-opt { color: #e2136e; }
+        .nagad-opt { color: #f6921e; }
+        .rocket-opt { color: #8c3494; }
+
+        .method-option.selected {
+            border-color: #6c2a8f;
+            background-color: #fdf8ff;
+            box-shadow: 0 2px 6px rgba(108, 42, 143, 0.15);
+        }
+
+        .submit-btn {
+            width: 100%;
+            background-color: #6c2a8f;
+            color: white;
+            padding: 12px;
+            border: none;
+            border-radius: 4px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .submit-btn:hover {
+            background-color: #512574;
+        }
+        .register-link {
+            text-align: center;
+            margin-top: 15px;
+            font-size: 13px;
+            color: #666;
+        }
+        .register-link a {
+            color: #6c2a8f;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        /* ------------------ ডাইনামিক অ্যাডমিন প্যানেল স্টাইল ------------------ */
+        #adminPanel {
+            display: none;
+            padding: 20px;
+            background: white;
+            margin: 15px;
+            border-radius: 8px;
+            border: 2px solid #28a745;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+        }
+        .admin-table-wrapper {
+            overflow-x: auto;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            font-size: 14px;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: center;
+        }
+        th {
+            background-color: #f2f2f2;
+            font-weight: bold;
+        }
+        .status-badge {
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        .status-pending {
+            background-color: #ffc107;
+            color: #fff;
+        }
+        .status-completed {
+            background-color: #28a745;
+            color: #fff;
+        }
+        .action-btn {
+            padding: 4px 8px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: bold;
+            margin: 2px;
+        }
+        .complete-btn {
+            background-color: #28a745;
+            color: white;
+        }
+        .delete-btn {
+            background-color: #dc3545;
+            color: white;
+        }
+
+        /*迁移 মোবাইল ফুটার বার */
+        .footer-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: white;
+            display: flex;
+            justify-content: space-around;
+            padding: 8px 0;
+            border-top: 1px solid #e1e8ed;
+            z-index: 999;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
+        }
+        .nav-item {
+            text-align: center;
+            color: #666;
+            text-decoration: none;
+            font-size: 11px;
+            font-weight: 600;
+        }
+        .nav-item span {
+            font-size: 18px;
+            display: block;
+            margin-bottom: 2px;
+        }
+        .nav-item.active {
+            color: #6c2a8f;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- হেডার এরিয়া -->
+    <header>
+        <div class="logo">GAMESOUR</div>
+        <div class="header-links">
+            <button class="admin-toggle-btn" onclick="toggleAdminPanel()">Admin Panel ⚙️</button>
+            <button class="login-btn" onclick="openModal('loginModal')">Login</button>
+        </div>
+    </header>
+
+    <!-- ================== ১. লাইভ ডাইনামিক অ্যাডমিন প্যানেল ================== -->
+    <div id="adminPanel">
+        <div class="admin-header">
+            <h2 style="color: #28a745;">অ্যাডমিন ড্যাশবোর্ড (Live Orders)</h2>
+            <button onclick="toggleAdminPanel()" style="background:#666; color:white; padding:5px 10px; border:none; border-radius:4px; cursor:pointer; font-weight:bold;">বন্ধ করুন</button>
+        </div>
+        <p style="font-size: 13px; color: #666; margin-bottom: 10px;">*নিচে ইউজার প্রোডাক্ট অর্ডার করলেই সাথে সাথে এখানে রিয়েল-টাইমে ডাটা চলে আসবে।</p>
+        
+        <div class="admin-table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>অর্ডার নং</th>
+                        <th>প্রোডাক্টের নাম</th>
+                        <th>প্লেয়ার UID</th>
+                        <th>পেমেন্ট মেথড</th>
+                        <th>মূল্য</th>
+                        <th>স্ট্যাটাস</th>
+                        <th>অ্যাকশন</th>
+                    </tr>
+                </thead>
+                <tbody id="adminOrderTable">
+                    <!-- জাভাস্ক্রিপ্ট দিয়ে এখানে অর্ডার রেন্ডার হবে -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- ================== প্রধান ওয়েবসাইট ফ্রন্ট-এন্ড ================== -->
+    <div id="mainWebsite">
+        <!-- নোটিশ বোর্ড -->
+        <div class="notice-board">
+            <strong>Notice:</strong> সুখবর GAMESOUR USER সুখবর!! আমাদের সাইটে Uid টপ আপ ২৪ ঘণ্টাই AI দিয়ে অটোমেটিক ডেলিভারি চালু থাকে। বিঃদ্রঃ কারো মোবাইল অ্যাকাউন্ট থেকে চুরি করা টাকা দিয়ে অর্ডার করলে তার বিরুদ্ধে আইনগত ব্যবস্থা নেওয়া হবে।
+        </div>
+
+        <!-- অ্যাপ ডাউনলোড ব্যানার -->
+        <div class="app-banner">
+            <h3>GAMESOUR Mobail App</h3>
+            <p>ডাউনলোড করতে এখানে ক্লিক করুন</p>
+            <a href="#" class="app-btn">Download Now</a>
+        </div>
+
+        <!-- প্রোডাক্ট গ্রিড -->
+        <h2 class="section-title">LEVEL UP PASS PRODUCT</h2>
+        
+        <div class="product-container">
+            <!-- প্রোডাক্ট ১ -->
+            <div class="product-card" onclick="openOrderModal('LEVEL UP PASS BD', '190 ৳')">
+                <img src="https://placeholder.com" alt="Level Up Pass BD">
+                <div class="product-title">LEVEL UP PASS BD</div>
+                <div class="product-price">190 ৳</div>
+            </div>
+            <!-- প্রোডাক্ট ২ -->
+            <div class="product-card" onclick="openOrderModal('LEVEL UP PASS INDONESIA', '215 ৳')">
+                <img src="https://placeholder.com" alt="Level Up Pass Indo">
+                <div class="product-title">LEVEL UP PASS INDONESIA</div>
+                <div class="product-price">215 ৳</div>
+            </div>
+        </div>
+
+        <!-- কন্টাক্ট এবং হেল্পলাইন সেকশন -->
+        <div class="footer-info">
+            <div class="footer-logo">GAMESOUR</div>
+            <p class="footer-desc">
+                GAMESOUR<br>Dhaka , Bangladesh<br><br>
+                কোন সমস্যায় পড়লে হোয়াটসঅ্যাপ এ যোগাযোগ করবেন। তাহলে দ্রুত সমাধান পেয়ে যাবেন!
+            </p>
+
+            <div class="helpline-title">Contact Us</div>
+            
+            <a href="#" class="helpline-box">
+                <div class="helpline-icon">✈️</div>
+                <div class="helpline-details">
+                    <h4>Telegram HelpLine ✅</h4>
+                    <p>সকাল ৮টা থেকে রাত ১২টা</p>
+                </div>
+            </a>
+
+            <a href="#" class="helpline-box">
+                <div class="helpline-icon">👥</div>
+                <div class="helpline-details">
+                    <h4>Facebook HelpLine ✅</h4>
+                    <p>সকাল ৮টা থেকে রাত ১২টা</p>
+                </div>
+            </a>
+
+            <div class="copyright">
+                All Rights Reserved | Developed By Team Me
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ================== মডাল পপ-আপ ১ (ইউজার লগইন) ================== -->
+    <div class="modal" id="loginModal">
+        <div class="modal-box">
+            <span class="close-btn" onclick="closeModal('loginModal')">&times;</span>
+            <h2>Login</h2>
+            
+            <button class="google-login" onclick="alert('গুগল লগইন সফল হয়েছে!')">
+                <img src="https://gstatic.com" width="18" alt="Google">
+                Login with Google
+            </button>
+            
+            <div class="or-divider">Or sign in with credentials</div>
+            
+            <form onsubmit="handleLoginSubmit(event)">
+                <div class="input-group">
+                    <label>Email</label>
+                    <input type="email" placeholder="Email" required id="loginEmail">
+                </div>
+                <div class="input-group">
+                    <label>Password</label>
+                    <input type="password" placeholder="Password" required id="loginPassword">
+                </div>
+                <button type="submit" class="submit-btn">Login</button>
+            </form>
+            
+            <div class="register-link">
+                New user to GAMESOUR? <a href="#" onclick="alert('রেজিস্ট্রেশন প্যানেল ডেভেলপমেন্টে রয়েছে।')">Register Now</a>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ================== মডাল পপ-আপ ২ (অর্ডার ও পেমেন্ট সিস্টেম) ================== -->
+    <div class="modal" id="orderModal">
+        <div class="modal-box">
+            <span class="close-btn" onclick="closeModal('orderModal')">&times;</span>
+            <h2 id="modalProductTitle">Product Title</h2>
+            <p style="text-align: center; margin-bottom: 20px; font-weight: bold; color: #28a745; font-size: 16px;">মূল্য: <span id="modalProductPrice">0</span></p>
+            
+            <form onsubmit="handleOrderSubmit(event)">
+                <!-- UID বক্স -->
+                <div class="input-group">
+                    <label>Player UID (ফ্রি ফায়ার আইডি)</label>
+                    <input type="number" id="playerUID" placeholder="Player UID দিন" required>
+                </div>
+
+                <!-- পেমেন্ট গেটওয়ে সিলেকশন -->
+                <label style="font-size: 13px; font-weight: bold; color: #444; display: block; margin-bottom: 8px;">পেমেন্ট মেথড সিলেক্ট করুন:</label>
+                <div class="payment-methods">
+                    <div class="method-option bkash-opt" onclick="selectPaymentMethod(this, 'bKash')">bKash</div>
+                    <div class="method-option nagad-opt" onclick="selectPaymentMethod(this, 'Nagad')">Nagad</div>
+                    <div class="method-option rocket-opt" onclick="selectPaymentMethod(this, 'Rocket')">Rocket</div>
+                </div>
+
+                <button type="submit" class="submit-btn">অর্ডার নিশ্চিত করুন</button>
+            </form>
+        </div>
+    </div>
+
+
+    <!-- বটম মোবাইল নেভিগেশন বার -->
+    <div class="footer-nav">
+        <a href="#" class="nav-item active"><span>🏠</span>Home</a>
+        <a href="#" class="nav-item"><span>📺</span>Tutorial</a>
+        <a href="#" class="nav-item"><span>💎</span>TopUp</a>
+        <a href="#" class="nav-item" onclick="toggleAdminPanel()"><span>⚙️</span>Admin</a>
+    </div>
+
+
+    <!-- ================== জাভাস্ক্রিপ্ট কন্ট্রোল ও লজিক ================== -->
+    <script>
+        let selectedPayment = "";
+        let orderList = []; // ডাটা রিয়েল-টাইমে জমা রাখার অ্যারে
+        let orderCount = 0;
+
+        function openModal(id) {
+            document.getElementById(id).style.display = 'flex';
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).style.display = 'none';
+        }
+
+        // প্রোডাক্টে ক্লিক করলে অর্ডার মডাল ওপেন হবে
+        function openOrderModal(title, price) {
+            document.getElementById('modalProductTitle').innerText = title;
+            document.getElementById('modalProductPrice').innerText = price;
+            
+            // পূর্বের ভ্যালু রিসেট করা
+            selectedPayment = "";
+            document.querySelectorAll('.method-option').forEach(el => el.classList.remove('selected'));
+            document.getElementById('playerUID').value = "";
+            
+            openModal('orderModal');
+        }
+
+        // পেমেন্ট মেথড চয়েস করা
+        function selectPaymentMethod(element, method) {
+            document.querySelectorAll('.method-option').forEach(el => el.classList.remove('selected'));
+            element.classList.add('selected');
+            selectedPayment = method;
+        }
+
+        // লগইন ফর্ম হ্যান্ডলার
+        function handleLoginSubmit(event) {
+            event.preventDefault();
+            let email = document.getElementById('loginEmail').value;
+            alert(`লগইন সফল হয়েছে!\nইউজার: ${email}`);
+            closeModal('loginModal');
+        }
+
+        // অর্ডার ফর্ম সাবমিট হ্যান্ডলার (অ্যাডমিন প্যানেলে ডাটা পাঠানো)
+        function handleOrderSubmit(event) {
+            event.preventDefault();
+            let uid = document.getElementById('playerUID').value;
+            let product = document.getElementById('modalProductTitle').innerText;
+            let price = document.getElementById('modalProductPrice').innerText;
+            
+            if (!selectedPayment) {
+                alert('দয়া করে বিকাশ, নগদ বা রকেট এর যেকোনো একটি পেমেন্ট মেথড সিলেক্ট করুন!');
+                return;
+            }
+
+            orderCount++;
+            
+            // নতুন অর্ডার ডাটা তৈরি
+            let newOrder = {
+                id: orderCount,
+                product: product,
+                uid: uid,
+                payment: selectedPayment,
+                price: price,
+                status: 'Pending'
+            };
+
+            orderList.push(newOrder); // লোকাল অ্যারেতে পুশ
+            updateAdminTable(); // অ্যাডমিন টেবিল রেন্ডার করা
+            
+            alert('আপনার অর্ডারটি সফল হয়েছে!\nওপরে ও নিচে থাকা "Admin Panel" বাটনে ক্লিক করে চেক করুন।');
+            closeModal('orderModal');
+        }
+
+        // অ্যাডমিন প্যানেল অন/অফ করার ফাংশন
+        function toggleAdminPanel() {
+            let adminSection = document.getElementById('adminPanel');
+            if(adminSection.style.display === 'none' || adminSection.style.display === '') {
+                adminSection.style.display = 'block';
+                window.scrollTo(0, 0); // স্ক্রিন ওপরে নিয়ে যাবে
+            } else {
+                adminSection.style.display = 'none';
+            }
+        }
+
+        // অ্যাডমিন প্যানেলের টেবিল রিফ্রেশ করা
+        function updateAdminTable() {
+            let tableBody = document.getElementById('adminOrderTable');
+            tableBody.innerHTML = ""; // পূর্বের পুরাতন ডাটা ক্লিয়ার করা
+
+            if(orderList.length === 0) {
+                tableBody.innerHTML = `<tr><td colspan="7">এখনও কোনো অর্ডার আসেনি।</td></tr>`;
+                return;
+            }
+
+            orderList.forEach((order) => {
+                let statusClass = order.status === 'Pending' ? 'status-pending' : 'status-completed';
+                let row = `
+                    <tr>
+                        <td>#${order.id}</td>
+                        <td><strong>${order.product}</strong></td>
+                        <td><code>${order.uid}</code></td>
+                        <td>${order.payment}</td>
+                        <td>${order.price}</td>
+                        <td><span class="status-badge ${statusClass}">${order.status}</span></td>
+                        <td>
+                            <button class="action-btn complete-btn" onclick="completeOrder(${order.id})">Complete</button>
+                            <button class="action-btn delete-btn" onclick="deleteOrder(${order.id})">Delete</button>
+                        </td>
+                    </tr>
+                `;
+                tableBody.innerHTML += row;
+            });
+        }
+
+        // অর্ডার কমপ্লিট বা সফল করার অ্যাকশন
+        function completeOrder(id) {
+            let order = orderList.find(o => o.id === id);
+            if(order) {
+                order.status = 'Completed';
+                updateAdminTable();
+            }
+        }
+
+        // অর্ডার রিমুভ বা ডিলিট করার অ্যাকশন
+        function deleteOrder(id) {
+            orderList = orderList.filter(o => o.id !== id);
+            updateAdminTable();
+        }
+
+        // ইনিশিয়াল টেবিল লোড
+        updateAdminTable();
+
+        // উইন্ডো মডাল অফ ক্লিক কন্ট্রোল
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.style.display = "none";
+            }
+        }
+    </script>
+</body>
+</html>
